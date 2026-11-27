@@ -1,0 +1,343 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f4f6f9;
+    color: #222;
+}
+
+/* Top Navbar */
+.navbar {
+    background-color: #1e3a8a;
+    color: white;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar h1 {
+    font-size: 20px;
+    margin-bottom: 4px;
+}
+
+.navbar p {
+    font-size: 13px;
+    color: #cbd5e1;
+}
+
+.nav-buttons button {
+    background-color: #2563eb;
+    color: white;
+    border: 1px solid #60a5fa;
+    padding: 8px 14px;
+    margin-left: 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.nav-buttons button:hover {
+    background-color: #1d4ed8;
+}
+
+/* Filter Bar */
+.filter-bar {
+    background-color: white;
+    padding: 12px 25px;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.filter-group label {
+    font-weight: bold;
+    font-size: 14px;
+    margin-right: 6px;
+}
+
+.filter-group select {
+    padding: 6px 10px;
+    margin-right: 20px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.drilldown-box {
+    background-color: #fef3c7;
+    border: 1px solid #f59e0b;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.drilldown-box button {
+    margin-left: 10px;
+    background-color: #d97706;
+    color: white;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Main Layout */
+.main-container {
+    display: flex;
+    min-height: calc(100vh - 115px);
+}
+
+/* Sidebar */
+.sidebar {
+    width: 260px;
+    background-color: white;
+    border-right: 1px solid #ddd;
+    padding: 20px;
+}
+
+.sidebar h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.hint {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.palette-item {
+    background-color: #eff6ff;
+    border: 1px dashed #2563eb;
+    color: #1e40af;
+    padding: 9px 10px;
+    margin-bottom: 8px;
+    border-radius: 4px;
+    cursor: grab;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.palette-item:hover {
+    background-color: #dbeafe;
+}
+
+.team-box {
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
+}
+
+.team-box h4 {
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: #1e3a8a;
+}
+
+.team-box ul {
+    list-style: none;
+    font-size: 12px;
+    line-height: 1.8;
+    color: #444;
+}
+
+/* Dashboard Area */
+.dashboard-area {
+    flex: 1;
+    padding: 20px;
+}
+
+/* KPI Cards */
+.kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.kpi-card {
+    background-color: white;
+    padding: 15px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+}
+
+.kpi-card span {
+    font-size: 13px;
+    color: #666;
+}
+
+.kpi-card h2 {
+    font-size: 22px;
+    color: #1e3a8a;
+    margin-top: 5px;
+}
+
+/* Widget Grid */
+.widget-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    min-height: 350px;
+    padding: 10px;
+    border: 2px dashed #cbd5e1;
+    border-radius: 6px;
+}
+
+.widget-card {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 15px;
+}
+
+.widget-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.widget-header h4 {
+    font-size: 14px;
+}
+
+.widget-controls select,
+.widget-controls button {
+    padding: 4px 8px;
+    font-size: 12px;
+    margin-left: 5px;
+    border-radius: 3px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+}
+
+.btn-remove {
+    background-color: #fee2e2;
+    color: #b91c1c;
+    border-color: #fca5a5 !important;
+}
+
+/* 1. Horizontal Bar Chart */
+.bar-row {
+    margin-bottom: 12px;
+    cursor: pointer;
+}
+
+.bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.bar-track {
+    background-color: #e5e7eb;
+    height: 18px;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    background-color: #2563eb;
+    height: 100%;
+    transition: width 0.5s ease;
+}
+
+.bar-row:hover .bar-fill {
+    background-color: #1d4ed8;
+}
+
+/* 2. Vertical Column Chart */
+.column-chart {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    height: 180px;
+    padding-top: 20px;
+    border-bottom: 1px solid #ccc;
+}
+
+.col-item {
+    text-align: center;
+    width: 65px;
+    cursor: pointer;
+}
+
+.col-bar {
+    background-color: #10b981;
+    width: 36px;
+    margin: 0 auto 6px auto;
+    border-radius: 4px 4px 0 0;
+    transition: height 0.5s ease;
+}
+
+.col-item:hover .col-bar {
+    background-color: #059669;
+}
+
+.col-item span {
+    font-size: 12px;
+    display: block;
+    margin-bottom: 4px;
+}
+
+/* 3. Percentage Share List View */
+.share-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.share-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.share-item:hover {
+    background-color: #eff6ff;
+}
+
+.badge {
+    background-color: #1e3a8a;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Data Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: #f1f5f9;
+}
