@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drill-down - Command Center</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <div class="sidebar" id="sidebar"></div>
+    <div class="main">
+      <header><h1>Drill-down</h1></header>
+      <div class="content">
+
+        <p>See the exact rows behind a chart bar, slice or table label. Active filters are applied too.</p>
+        <div class="row">
+          <label for="d-field">Field:</label><select id="d-field"></select>
+          <label for="d-value">Value:</label><select id="d-value"></select>
+          <button class="btn" id="d-go">Show rows</button>
+        </div>
+        <p id="d-summary"></p>
+        <table id="d-table"></table>
+      </div>
+    </div>
+  </div>
+  <script src="js/layout.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/aggregate.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/widgets.js"></script>
+  <script>
+    const fieldSel = document.getElementById('d-field'), valueSel = document.getElementById('d-value');
+    const base = Filters.apply(DataStore.get());
+    fieldSel.innerHTML = Object.keys(Widgets.FIELDS).map(k => '<option value="' + k + '">' + Widgets.FIELDS[k] + '</option>').join('');
+
+    function fillValues() {
+      const vals = Object.keys(Aggregate.groupBy(base, fieldSel.value)).sort();
+      valueSel.innerHTML = vals.map(v => '<option>' + v + '</option>').join('');
+    }
+    function showRows() {
+      const rows = base.filter(r => String(r[fieldSel.value]) === valueSel.value);
+      document.getElementById('d-summary').innerHTML = rows.length
+        ? '<b>' + Widgets.FIELDS[fieldSel.value] + ' = ' + valueSel.value + '</b>: ' + rows.length + ' rows, revenue Rs ' + Aggregate.sum(rows, 'revenue').toLocaleString('en-IN') + ', units ' + Aggregate.sum(rows, 'units')
+        : 'No rows found for this selection.';
+      document.getElementById('d-table').innerHTML = rows.length
+        ? '<tr><th>Date</th><th>Region</th><th>Category</th><th>Rep</th><th>Units</th><th>Revenue</th></tr>' +
+          rows.map(r => '<tr><td>' + r.date + '</td><td>' + r.region + '</td><td>' + r.category + '</td><td>' + r.rep + '</td><td>' + r.units + '</td><td>' + r.revenue.toLocaleString('en-IN') + '</td></tr>').join('')
+        : '';
+    }
+    fieldSel.onchange = () => { fillValues(); showRows(); };
+    document.getElementById('d-go').onclick = showRows;
+
+    // opened from a chart click: ?field=region&value=North
+    const p = new URLSearchParams(location.search);
+    if (p.get('field') && Widgets.FIELDS[p.get('field')]) fieldSel.value = p.get('field');
+    fillValues();
+    if (p.get('value')) valueSel.value = p.get('value');
+    showRows();
+  </script>
+</body>
+</html>

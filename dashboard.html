@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - Command Center</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <div class="sidebar" id="sidebar"></div>
+    <div class="main">
+      <header>
+        <h1>Dashboard</h1>
+        <span class="header-badge">Click any chart bar/slice to Drill-down</span>
+      </header>
+      <div class="content">
+
+        <div class="quick-bar">
+          <div class="quick-controls">
+            <label for="q-region">Region:</label><select id="q-region"></select>
+            <label for="q-category">Category:</label><select id="q-category"></select>
+            <button class="btn light" id="q-reset" style="padding:5px 10px;font-size:12px;">Reset Filters</button>
+          </div>
+          <span class="muted" id="filter-info"></span>
+        </div>
+
+        <h3>Widgets (drag onto the canvas, or click to add)</h3>
+        <div class="palette" id="palette"></div>
+        <div class="row">
+          <button class="btn" id="btn-save">Save Dashboard</button>
+          <button class="btn light" id="btn-default">Load Default Layout</button>
+          <button class="btn light" id="btn-clear">Clear Canvas</button>
+        </div>
+        <div class="canvas" id="canvas"></div>
+      </div>
+    </div>
+  </div>
+  <script src="js/layout.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/aggregate.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/widgets.js"></script>
+  <script src="js/dragdrop.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

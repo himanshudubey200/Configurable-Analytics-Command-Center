@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saved Dashboards - Command Center</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <div class="sidebar" id="sidebar"></div>
+    <div class="main">
+      <header><h1>Saved Dashboards</h1></header>
+      <div class="content">
+
+        <p>Every dashboard you save is stored in this browser. Click Open to view one.</p>
+        <div class="card-grid" id="list"></div>
+      </div>
+    </div>
+  </div>
+  <script src="js/layout.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/aggregate.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/widgets.js"></script>
+  <script>
+    function esc(t) { return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    function showList() {
+      const saved = DashStore.getSaved();
+      const box = document.getElementById('list');
+      if (!saved.length) { box.innerHTML = '<p class="muted">Nothing saved yet. Build a layout on the Dashboard page and press Save.</p>'; return; }
+      box.innerHTML = saved.map(d =>
+        '<div class="card"><h3>' + esc(d.name) + '</h3><p>' + d.widgets.length + ' widgets<br>Saved: ' + d.savedAt + '</p>' +
+        '<a class="btn" href="saved-dashboard-view.html?id=' + d.id + '">Open</a>' +
+        '<button class="btn light" data-del="' + d.id + '">Delete</button></div>').join('');
+    }
+    document.getElementById('list').addEventListener('click', e => {
+      if (!e.target.dataset.del) return;
+      if (confirm('Delete this saved dashboard?')) { DashStore.remove(Number(e.target.dataset.del)); showList(); }
+    });
+    showList();
+  </script>
+</body>
+</html>

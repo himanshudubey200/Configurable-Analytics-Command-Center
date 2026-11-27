@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dataset - Command Center</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <div class="sidebar" id="sidebar"></div>
+    <div class="main">
+      <header><h1>Dataset</h1></header>
+      <div class="content">
+
+        <p>Choose the bundled sample data or generate a fresh random dataset. Every widget reads from the active dataset.</p>
+        <p><b>Active source:</b> <span id="source"></span></p>
+        <div class="row">
+          <button class="btn light" id="b-bundled">Use bundled data</button>
+          <label for="count">Rows:</label>
+          <input type="number" id="count" value="80" min="10" max="500" style="width:80px" />
+          <button class="btn" id="b-random">Generate random data</button>
+          <button class="btn light" id="b-csv">Export CSV</button>
+        </div>
+        <div class="card-grid" id="summary"></div>
+        <div class="row" style="margin-top:24px; justify-content:space-between;">
+          <h3 style="margin:0;">Preview (First 20 rows)</h3>
+          <input type="text" id="search" placeholder="Search region, category or rep..." style="width:240px;" />
+        </div>
+        <table id="tbl"></table>
+      </div>
+    </div>
+  </div>
+  <script src="js/layout.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/aggregate.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/storage.js"></script>
+  <script>
+    function show() {
+      const rows = DataStore.get();
+      const q = document.getElementById('search').value.trim().toLowerCase();
+      const shown = q
+        ? rows.filter(r => (r.region + ' ' + r.category + ' ' + r.rep + ' ' + r.date).toLowerCase().includes(q))
+        : rows;
+
+      document.getElementById('source').textContent = DataStore.label();
+      document.getElementById('summary').innerHTML = [
+        ['Rows', rows.length],
+        ['Total revenue', 'Rs ' + Aggregate.sum(rows, 'revenue').toLocaleString('en-IN')],
+        ['Total units', Aggregate.sum(rows, 'units').toLocaleString('en-IN')],
+        ['Avg. revenue per row', 'Rs ' + Math.round(Aggregate.average(rows, 'revenue')).toLocaleString('en-IN')]
+      ].map(s => '<div class="card"><p>' + s[0] + '</p><div class="stat">' + s[1] + '</div></div>').join('');
+
+      document.getElementById('tbl').innerHTML =
+        '<tr><th>ID</th><th>Date</th><th>Region</th><th>Category</th><th>Rep</th><th>Units</th><th>Revenue</th></tr>' +
+        shown.slice(0, 20).map(r => '<tr><td>' + r.id + '</td><td>' + r.date + '</td><td>' + r.region + '</td><td>' + r.category + '</td><td>' + r.rep + '</td><td>' + r.units + '</td><td>Rs ' + r.revenue.toLocaleString('en-IN') + '</td></tr>').join('');
+    }
+
+    document.getElementById('b-bundled').onclick = async () => { await DataStore.loadBundledJson(); show(); };
+    document.getElementById('b-random').onclick = () => {
+      const n = Math.min(500, Math.max(10, Number(document.getElementById('count').value) || 80));
+      DataStore.set(randomDataset(n), 'Random dataset (' + n + ' rows)');
+      show();
+    };
+    document.getElementById('b-csv').onclick = () => {
+      const rows = DataStore.get();
+      const csv = ['ID,Date,Month,Region,Category,Rep,Units,Revenue']
+        .concat(rows.map(r => [r.id, r.date, r.month, r.region, '"' + r.category + '"', '"' + r.rep + '"', r.units, r.revenue].join(',')))
+        .join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = 'command-center-dataset.csv';
+      a.click();
+    };
+    document.getElementById('search').oninput = show;
+    show();
+  </script>
+</body>
+</html>

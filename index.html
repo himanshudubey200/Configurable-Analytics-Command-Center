@@ -1,125 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Configurable Analytics Command Center - Batch 5</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Configurable Analytics &amp; Insights Command Center - Command Center</title>
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <div class="layout">
+    <div class="sidebar" id="sidebar"></div>
+    <div class="main">
+      <header><h1>Configurable Analytics &amp; Insights Command Center</h1></header>
+      <div class="content">
 
-    <!-- Top Header -->
-    <header class="navbar">
-        <div>
-            <h1>Configurable Analytics & Insights Command Center</h1>
-            <p>Batch 5 | Section 3AE | Pure Frontend In-Browser Dashboard</p>
-        </div>
-        <div class="nav-buttons">
-            <button onclick="regenerateData()">Generate New Data</button>
-            <button onclick="saveLayout()">Save Layout</button>
-            <button onclick="resetLayout()">Reset Default</button>
-        </div>
-    </header>
-
-    <!-- Global Filters & Drill-down Status -->
-    <section class="filter-bar">
-        <div class="filter-group">
-            <label for="regionFilter">Region:</label>
-            <select id="regionFilter" onchange="updateDashboard()">
-                <option value="All">All Regions</option>
-                <option value="North">North</option>
-                <option value="South">South</option>
-                <option value="East">East</option>
-                <option value="West">West</option>
-            </select>
-
-            <label for="categoryFilter">Category:</label>
-            <select id="categoryFilter" onchange="updateDashboard()">
-                <option value="All">All Categories</option>
-                <option value="Electronics">Electronics</option>
-                <option value="Software">Software</option>
-                <option value="Hardware">Hardware</option>
-                <option value="Services">Services</option>
-            </select>
+        <div class="hero">
+          <h2>Build your own analytics dashboard</h2>
+          <p>A drag-and-configure dashboard that runs fully in your browser. All charts, filters and drill-downs are calculated from a bundled or randomly generated dataset - there is no server or database.</p>
+          <a class="btn" href="dashboard.html">Open Dashboard</a>
+          <a class="btn light" href="dataset.html">Explore Data</a>
         </div>
 
-        <!-- Drill-Down Indicator -->
-        <div id="drilldownBox" class="drilldown-box hidden">
-            <span id="drilldownText">Drill-Down Active</span>
-            <button onclick="clearDrilldown()">Clear Filter</button>
+        <div class="card-grid">
+          <div class="card"><p>Rows in dataset</p><div class="stat" id="s-rows">-</div></div>
+          <div class="card"><p>Total revenue</p><div class="stat" id="s-rev">-</div></div>
+          <div class="card"><p>Saved dashboards</p><div class="stat" id="s-saved">-</div></div>
         </div>
-    </section>
 
-    <!-- Main Layout: Sidebar Palette + Dashboard Canvas -->
-    <div class="main-container">
-        
-        <!-- Left Sidebar: Widget Palette -->
-        <aside class="sidebar">
-            <h3>Widget Palette</h3>
-            <p class="hint">Drag any widget into the dashboard area:</p>
-
-            <div class="palette-item" draggable="true" ondragstart="dragStart(event, 'regionSales')">
-                + Sales by Region (₹)
-            </div>
-            <div class="palette-item" draggable="true" ondragstart="dragStart(event, 'categorySales')">
-                + Revenue by Category (₹)
-            </div>
-            <div class="palette-item" draggable="true" ondragstart="dragStart(event, 'monthlySales')">
-                + Monthly Revenue Trend
-            </div>
-            <div class="palette-item" draggable="true" ondragstart="dragStart(event, 'regionOrders')">
-                + Orders Count by Region
-            </div>
-            <div class="palette-item" draggable="true" ondragstart="dragStart(event, 'categoryOrders')">
-                + Orders Count by Category
-            </div>
-            <div class="palette-item" draggable="true" ondragstart="dragStart(event, 'dataTable')">
-                + Top Transactions Table
-            </div>
-
-            <div class="team-box">
-                <h4>Batch 5 Team (3AE)</h4>
-                <ul>
-                    <li>2415000630 - Hariom Gola</li>
-                    <li>2415000640 - Harsh Kaushik</li>
-                    <li>2415000649 - Harsh Rai</li>
-                    <li>2415000651 - Harsh Raj</li>
-                    <li>2415000684 - Himanshu Dubey</li>
-                </ul>
-            </div>
-        </aside>
-
-        <!-- Right Side: Analytics Canvas -->
-        <main class="dashboard-area">
-            
-            <!-- KPI Summary Cards -->
-            <div class="kpi-row">
-                <div class="kpi-card">
-                    <span>Total Revenue</span>
-                    <h2 id="kpiRevenue">₹0</h2>
-                </div>
-                <div class="kpi-card">
-                    <span>Total Orders</span>
-                    <h2 id="kpiOrders">0</h2>
-                </div>
-                <div class="kpi-card">
-                    <span>Average Order Value</span>
-                    <h2 id="kpiAvg">₹0</h2>
-                </div>
-                <div class="kpi-card">
-                    <span>Top Region</span>
-                    <h2 id="kpiTopRegion">-</h2>
-                </div>
-            </div>
-
-            <!-- Drop Zone for Configurable Widgets -->
-            <div id="widgetGrid" class="widget-grid" ondragover="allowDrop(event)" ondrop="dropWidget(event)">
-                <!-- Widgets are rendered dynamically using JavaScript -->
-            </div>
-
-        </main>
+        <h3>How to use</h3>
+        <ul>
+          <li>Pick or generate data on the <a href="dataset.html">Dataset</a> page.</li>
+          <li>Set filters on the <a href="filters.html">Filters</a> page.</li>
+          <li>Build your layout on the <a href="dashboard.html">Dashboard</a> by dragging widgets onto the canvas.</li>
+          <li>Click a bar, slice or table label to drill down into the rows behind it.</li>
+          <li>Save the layout and reopen it later from <a href="saved-dashboards.html">Saved Dashboards</a>.</li>
+        </ul>
+      </div>
     </div>
-
-    <script src="script.js"></script>
+  </div>
+  <script src="js/layout.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/aggregate.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/storage.js"></script>
+  <script>
+    const rows = DataStore.get();
+    document.getElementById('s-rows').textContent = rows.length;
+    document.getElementById('s-rev').textContent = 'Rs ' + Aggregate.sum(rows, 'revenue').toLocaleString('en-IN');
+    document.getElementById('s-saved').textContent = DashStore.getSaved().length;
+  </script>
 </body>
 </html>

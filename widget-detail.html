@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Widget Detail - Command Center</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <div class="sidebar" id="sidebar"></div>
+    <div class="main">
+      <header><h1>Widget Detail</h1></header>
+      <div class="content">
+
+        <p><a href="widget-gallery.html">&larr; Back to Widget Gallery</a></p>
+        <h3 id="w-name"></h3>
+        <p id="w-desc"></p>
+        <p class="muted">Live preview using the current dataset and filters:</p>
+        <div class="widget-box"><div id="preview"></div></div>
+        <div class="row"><button class="btn" id="btn-add">Add to dashboard</button></div>
+      </div>
+    </div>
+  </div>
+  <script src="js/layout.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/aggregate.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/widgets.js"></script>
+  <script>
+    const type = new URLSearchParams(location.search).get('type');
+    if (!Widgets.TYPES[type]) {
+      document.getElementById('w-name').textContent = 'Widget not found';
+      document.getElementById('btn-add').style.display = 'none';
+    } else {
+      document.getElementById('w-name').textContent = Widgets.TYPES[type];
+      document.getElementById('w-desc').textContent = Widgets.DESC[type];
+      Widgets.render(document.getElementById('preview'), Widgets.defaults(type), Filters.apply(DataStore.get()), false);
+      document.getElementById('btn-add').onclick = () => {
+        const list = DashStore.getCurrent();
+        list.push(Widgets.defaults(type));
+        DashStore.setCurrent(list);
+        location.href = 'dashboard.html';
+      };
+    }
+  </script>
+</body>
+</html>

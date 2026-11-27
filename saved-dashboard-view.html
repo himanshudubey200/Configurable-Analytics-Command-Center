@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saved Dashboard - Command Center</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <div class="sidebar" id="sidebar"></div>
+    <div class="main">
+      <header><h1>Saved Dashboard</h1></header>
+      <div class="content">
+
+        <p><a href="saved-dashboards.html">&larr; Back to Saved Dashboards</a></p>
+        <h3 id="v-name"></h3>
+        <p class="muted" id="v-info"></p>
+        <div class="row"><button class="btn" id="v-load">Open in Dashboard to edit</button></div>
+        <div class="canvas" id="v-canvas"></div>
+      </div>
+    </div>
+  </div>
+  <script src="js/layout.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/aggregate.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/widgets.js"></script>
+  <script>
+    const dash = DashStore.find(Number(new URLSearchParams(location.search).get('id')));
+    const cv = document.getElementById('v-canvas');
+    if (!dash) {
+      document.getElementById('v-name').textContent = 'Dashboard not found';
+      document.getElementById('v-load').style.display = 'none';
+      cv.style.display = 'none';
+    } else {
+      const rows = Filters.apply(DataStore.get());
+      document.getElementById('v-name').textContent = dash.name;
+      document.getElementById('v-info').textContent = 'Saved ' + dash.savedAt + ' | ' + dash.widgets.length + ' widgets | Filters: ' + Filters.describe();
+      dash.widgets.forEach(w => {
+        const box = document.createElement('div');
+        box.className = 'wbox';
+        box.innerHTML = '<div class="wbox-head"><b>' + Widgets.title(w) + '</b></div><div class="wbody"></div>';
+        cv.appendChild(box);
+        Widgets.render(box.querySelector('.wbody'), w, rows);
+      });
+      document.getElementById('v-load').onclick = () => { DashStore.setCurrent(dash.widgets); location.href = 'dashboard.html'; };
+    }
+  </script>
+</body>
+</html>

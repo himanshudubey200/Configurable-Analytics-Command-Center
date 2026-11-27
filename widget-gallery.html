@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Widget Gallery - Command Center</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <div class="sidebar" id="sidebar"></div>
+    <div class="main">
+      <header><h1>Widget Gallery</h1></header>
+      <div class="content">
+
+        <p>Pick a widget to see its details, or add it straight to your dashboard.</p>
+        <div class="card-grid" id="cards"></div>
+      </div>
+    </div>
+  </div>
+  <script src="js/layout.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/aggregate.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/widgets.js"></script>
+  <script>
+    const box = document.getElementById('cards');
+    Object.keys(Widgets.TYPES).forEach(type => {
+      const c = document.createElement('div');
+      c.className = 'card';
+      c.innerHTML = '<h3>' + Widgets.TYPES[type] + '</h3><p>' + Widgets.DESC[type] + '</p>' +
+        '<a class="btn light" href="widget-detail.html?type=' + type + '">Details</a>' +
+        '<button class="btn" data-add="' + type + '">Add</button>';
+      box.appendChild(c);
+    });
+    box.addEventListener('click', e => {
+      const type = e.target.dataset.add;
+      if (!type) return;
+      const list = DashStore.getCurrent();
+      list.push(Widgets.defaults(type));
+      DashStore.setCurrent(list);
+      alert(Widgets.TYPES[type] + ' added to your dashboard.');
+    });
+  </script>
+</body>
+</html>

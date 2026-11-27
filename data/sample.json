@@ -1,0 +1,802 @@
+[
+  {
+    "id": 1,
+    "date": "2026-01-01",
+    "month": "2026-01",
+    "region": "North",
+    "category": "Electronics",
+    "rep": "Aarav Mehta",
+    "units": 5,
+    "revenue": 2000
+  },
+  {
+    "id": 2,
+    "date": "2026-01-04",
+    "month": "2026-01",
+    "region": "South",
+    "category": "Home & Kitchen",
+    "rep": "Ishita Rao",
+    "units": 12,
+    "revenue": 5436
+  },
+  {
+    "id": 3,
+    "date": "2026-01-07",
+    "month": "2026-01",
+    "region": "East",
+    "category": "Books",
+    "rep": "Diya Sharma",
+    "units": 19,
+    "revenue": 9614
+  },
+  {
+    "id": 4,
+    "date": "2026-01-10",
+    "month": "2026-01",
+    "region": "West",
+    "category": "Apparel",
+    "rep": "Vivaan Nair",
+    "units": 26,
+    "revenue": 14534
+  },
+  {
+    "id": 5,
+    "date": "2026-01-13",
+    "month": "2026-01",
+    "region": "Central",
+    "category": "Sports",
+    "rep": "Kabir Singh",
+    "units": 33,
+    "revenue": 20196
+  },
+  {
+    "id": 6,
+    "date": "2026-01-16",
+    "month": "2026-01",
+    "region": "North",
+    "category": "Apparel",
+    "rep": "Aarav Mehta",
+    "units": 40,
+    "revenue": 26600
+  },
+  {
+    "id": 7,
+    "date": "2026-01-19",
+    "month": "2026-01",
+    "region": "South",
+    "category": "Sports",
+    "rep": "Ishita Rao",
+    "units": 7,
+    "revenue": 5026
+  },
+  {
+    "id": 8,
+    "date": "2026-01-22",
+    "month": "2026-01",
+    "region": "East",
+    "category": "Electronics",
+    "rep": "Kabir Singh",
+    "units": 14,
+    "revenue": 10794
+  },
+  {
+    "id": 9,
+    "date": "2026-01-25",
+    "month": "2026-01",
+    "region": "West",
+    "category": "Home & Kitchen",
+    "rep": "Aarav Mehta",
+    "units": 21,
+    "revenue": 17304
+  },
+  {
+    "id": 10,
+    "date": "2026-01-28",
+    "month": "2026-01",
+    "region": "Central",
+    "category": "Books",
+    "rep": "Ishita Rao",
+    "units": 28,
+    "revenue": 24556
+  },
+  {
+    "id": 11,
+    "date": "2026-01-31",
+    "month": "2026-01",
+    "region": "North",
+    "category": "Home & Kitchen",
+    "rep": "Diya Sharma",
+    "units": 35,
+    "revenue": 32550
+  },
+  {
+    "id": 12,
+    "date": "2026-02-03",
+    "month": "2026-02",
+    "region": "South",
+    "category": "Books",
+    "rep": "Vivaan Nair",
+    "units": 42,
+    "revenue": 41286
+  },
+  {
+    "id": 13,
+    "date": "2026-02-06",
+    "month": "2026-02",
+    "region": "East",
+    "category": "Apparel",
+    "rep": "Kabir Singh",
+    "units": 9,
+    "revenue": 9324
+  },
+  {
+    "id": 14,
+    "date": "2026-02-09",
+    "month": "2026-02",
+    "region": "West",
+    "category": "Sports",
+    "rep": "Aarav Mehta",
+    "units": 16,
+    "revenue": 17424
+  },
+  {
+    "id": 15,
+    "date": "2026-02-12",
+    "month": "2026-02",
+    "region": "Central",
+    "category": "Electronics",
+    "rep": "Vivaan Nair",
+    "units": 23,
+    "revenue": 26266
+  },
+  {
+    "id": 16,
+    "date": "2026-02-15",
+    "month": "2026-02",
+    "region": "North",
+    "category": "Sports",
+    "rep": "Kabir Singh",
+    "units": 30,
+    "revenue": 35850
+  },
+  {
+    "id": 17,
+    "date": "2026-02-18",
+    "month": "2026-02",
+    "region": "South",
+    "category": "Electronics",
+    "rep": "Aarav Mehta",
+    "units": 37,
+    "revenue": 46176
+  },
+  {
+    "id": 18,
+    "date": "2026-02-21",
+    "month": "2026-02",
+    "region": "East",
+    "category": "Home & Kitchen",
+    "rep": "Ishita Rao",
+    "units": 44,
+    "revenue": 57244
+  },
+  {
+    "id": 19,
+    "date": "2026-02-24",
+    "month": "2026-02",
+    "region": "West",
+    "category": "Books",
+    "rep": "Diya Sharma",
+    "units": 11,
+    "revenue": 14894
+  },
+  {
+    "id": 20,
+    "date": "2026-02-27",
+    "month": "2026-02",
+    "region": "Central",
+    "category": "Apparel",
+    "rep": "Vivaan Nair",
+    "units": 18,
+    "revenue": 25326
+  },
+  {
+    "id": 21,
+    "date": "2026-03-02",
+    "month": "2026-03",
+    "region": "North",
+    "category": "Books",
+    "rep": "Kabir Singh",
+    "units": 25,
+    "revenue": 36500
+  },
+  {
+    "id": 22,
+    "date": "2026-03-05",
+    "month": "2026-03",
+    "region": "South",
+    "category": "Apparel",
+    "rep": "Diya Sharma",
+    "units": 32,
+    "revenue": 48416
+  },
+  {
+    "id": 23,
+    "date": "2026-03-08",
+    "month": "2026-03",
+    "region": "East",
+    "category": "Sports",
+    "rep": "Vivaan Nair",
+    "units": 39,
+    "revenue": 61074
+  },
+  {
+    "id": 24,
+    "date": "2026-03-11",
+    "month": "2026-03",
+    "region": "West",
+    "category": "Electronics",
+    "rep": "Kabir Singh",
+    "units": 6,
+    "revenue": 9714
+  },
+  {
+    "id": 25,
+    "date": "2026-03-14",
+    "month": "2026-03",
+    "region": "Central",
+    "category": "Home & Kitchen",
+    "rep": "Aarav Mehta",
+    "units": 13,
+    "revenue": 21736
+  },
+  {
+    "id": 26,
+    "date": "2026-03-17",
+    "month": "2026-03",
+    "region": "North",
+    "category": "Electronics",
+    "rep": "Ishita Rao",
+    "units": 20,
+    "revenue": 34500
+  },
+  {
+    "id": 27,
+    "date": "2026-03-20",
+    "month": "2026-03",
+    "region": "South",
+    "category": "Home & Kitchen",
+    "rep": "Diya Sharma",
+    "units": 27,
+    "revenue": 48006
+  },
+  {
+    "id": 28,
+    "date": "2026-03-23",
+    "month": "2026-03",
+    "region": "East",
+    "category": "Books",
+    "rep": "Vivaan Nair",
+    "units": 34,
+    "revenue": 62254
+  },
+  {
+    "id": 29,
+    "date": "2026-03-26",
+    "month": "2026-03",
+    "region": "West",
+    "category": "Apparel",
+    "rep": "Ishita Rao",
+    "units": 41,
+    "revenue": 77244
+  },
+  {
+    "id": 30,
+    "date": "2026-03-29",
+    "month": "2026-03",
+    "region": "Central",
+    "category": "Sports",
+    "rep": "Diya Sharma",
+    "units": 8,
+    "revenue": 15496
+  },
+  {
+    "id": 31,
+    "date": "2026-04-01",
+    "month": "2026-04",
+    "region": "North",
+    "category": "Apparel",
+    "rep": "Vivaan Nair",
+    "units": 15,
+    "revenue": 29850
+  },
+  {
+    "id": 32,
+    "date": "2026-04-04",
+    "month": "2026-04",
+    "region": "South",
+    "category": "Sports",
+    "rep": "Kabir Singh",
+    "units": 22,
+    "revenue": 9746
+  },
+  {
+    "id": 33,
+    "date": "2026-04-07",
+    "month": "2026-04",
+    "region": "East",
+    "category": "Electronics",
+    "rep": "Aarav Mehta",
+    "units": 29,
+    "revenue": 14384
+  },
+  {
+    "id": 34,
+    "date": "2026-04-10",
+    "month": "2026-04",
+    "region": "West",
+    "category": "Home & Kitchen",
+    "rep": "Ishita Rao",
+    "units": 36,
+    "revenue": 19764
+  },
+  {
+    "id": 35,
+    "date": "2026-04-13",
+    "month": "2026-04",
+    "region": "Central",
+    "category": "Books",
+    "rep": "Diya Sharma",
+    "units": 43,
+    "revenue": 25886
+  },
+  {
+    "id": 36,
+    "date": "2026-04-16",
+    "month": "2026-04",
+    "region": "North",
+    "category": "Home & Kitchen",
+    "rep": "Aarav Mehta",
+    "units": 10,
+    "revenue": 6550
+  },
+  {
+    "id": 37,
+    "date": "2026-04-19",
+    "month": "2026-04",
+    "region": "South",
+    "category": "Books",
+    "rep": "Ishita Rao",
+    "units": 17,
+    "revenue": 12036
+  },
+  {
+    "id": 38,
+    "date": "2026-04-22",
+    "month": "2026-04",
+    "region": "East",
+    "category": "Apparel",
+    "rep": "Diya Sharma",
+    "units": 24,
+    "revenue": 18264
+  },
+  {
+    "id": 39,
+    "date": "2026-04-25",
+    "month": "2026-04",
+    "region": "West",
+    "category": "Sports",
+    "rep": "Vivaan Nair",
+    "units": 31,
+    "revenue": 25234
+  },
+  {
+    "id": 40,
+    "date": "2026-04-28",
+    "month": "2026-04",
+    "region": "Central",
+    "category": "Electronics",
+    "rep": "Kabir Singh",
+    "units": 38,
+    "revenue": 32946
+  },
+  {
+    "id": 41,
+    "date": "2026-05-01",
+    "month": "2026-05",
+    "region": "North",
+    "category": "Sports",
+    "rep": "Aarav Mehta",
+    "units": 5,
+    "revenue": 4600
+  },
+  {
+    "id": 42,
+    "date": "2026-05-04",
+    "month": "2026-05",
+    "region": "South",
+    "category": "Electronics",
+    "rep": "Ishita Rao",
+    "units": 12,
+    "revenue": 11676
+  },
+  {
+    "id": 43,
+    "date": "2026-05-07",
+    "month": "2026-05",
+    "region": "East",
+    "category": "Home & Kitchen",
+    "rep": "Kabir Singh",
+    "units": 19,
+    "revenue": 19494
+  },
+  {
+    "id": 44,
+    "date": "2026-05-10",
+    "month": "2026-05",
+    "region": "West",
+    "category": "Books",
+    "rep": "Aarav Mehta",
+    "units": 26,
+    "revenue": 28054
+  },
+  {
+    "id": 45,
+    "date": "2026-05-13",
+    "month": "2026-05",
+    "region": "Central",
+    "category": "Apparel",
+    "rep": "Ishita Rao",
+    "units": 33,
+    "revenue": 37356
+  },
+  {
+    "id": 46,
+    "date": "2026-05-16",
+    "month": "2026-05",
+    "region": "North",
+    "category": "Books",
+    "rep": "Diya Sharma",
+    "units": 40,
+    "revenue": 47400
+  },
+  {
+    "id": 47,
+    "date": "2026-05-19",
+    "month": "2026-05",
+    "region": "South",
+    "category": "Apparel",
+    "rep": "Vivaan Nair",
+    "units": 7,
+    "revenue": 8666
+  },
+  {
+    "id": 48,
+    "date": "2026-05-22",
+    "month": "2026-05",
+    "region": "East",
+    "category": "Sports",
+    "rep": "Kabir Singh",
+    "units": 14,
+    "revenue": 18074
+  },
+  {
+    "id": 49,
+    "date": "2026-05-25",
+    "month": "2026-05",
+    "region": "West",
+    "category": "Electronics",
+    "rep": "Aarav Mehta",
+    "units": 21,
+    "revenue": 28224
+  },
+  {
+    "id": 50,
+    "date": "2026-05-28",
+    "month": "2026-05",
+    "region": "Central",
+    "category": "Home & Kitchen",
+    "rep": "Vivaan Nair",
+    "units": 28,
+    "revenue": 39116
+  },
+  {
+    "id": 51,
+    "date": "2026-05-31",
+    "month": "2026-05",
+    "region": "North",
+    "category": "Electronics",
+    "rep": "Kabir Singh",
+    "units": 35,
+    "revenue": 50750
+  },
+  {
+    "id": 52,
+    "date": "2026-06-03",
+    "month": "2026-06",
+    "region": "South",
+    "category": "Home & Kitchen",
+    "rep": "Aarav Mehta",
+    "units": 42,
+    "revenue": 63126
+  },
+  {
+    "id": 53,
+    "date": "2026-06-06",
+    "month": "2026-06",
+    "region": "East",
+    "category": "Books",
+    "rep": "Ishita Rao",
+    "units": 9,
+    "revenue": 14004
+  },
+  {
+    "id": 54,
+    "date": "2026-06-09",
+    "month": "2026-06",
+    "region": "West",
+    "category": "Apparel",
+    "rep": "Diya Sharma",
+    "units": 16,
+    "revenue": 25744
+  },
+  {
+    "id": 55,
+    "date": "2026-06-12",
+    "month": "2026-06",
+    "region": "Central",
+    "category": "Sports",
+    "rep": "Vivaan Nair",
+    "units": 23,
+    "revenue": 38226
+  },
+  {
+    "id": 56,
+    "date": "2026-06-15",
+    "month": "2026-06",
+    "region": "North",
+    "category": "Apparel",
+    "rep": "Kabir Singh",
+    "units": 30,
+    "revenue": 51450
+  },
+  {
+    "id": 57,
+    "date": "2026-06-18",
+    "month": "2026-06",
+    "region": "South",
+    "category": "Sports",
+    "rep": "Diya Sharma",
+    "units": 37,
+    "revenue": 65416
+  },
+  {
+    "id": 58,
+    "date": "2026-06-21",
+    "month": "2026-06",
+    "region": "East",
+    "category": "Electronics",
+    "rep": "Vivaan Nair",
+    "units": 44,
+    "revenue": 80124
+  },
+  {
+    "id": 59,
+    "date": "2026-06-24",
+    "month": "2026-06",
+    "region": "West",
+    "category": "Home & Kitchen",
+    "rep": "Kabir Singh",
+    "units": 11,
+    "revenue": 20614
+  },
+  {
+    "id": 60,
+    "date": "2026-06-27",
+    "month": "2026-06",
+    "region": "Central",
+    "category": "Books",
+    "rep": "Aarav Mehta",
+    "units": 18,
+    "revenue": 34686
+  },
+  {
+    "id": 61,
+    "date": "2026-06-30",
+    "month": "2026-06",
+    "region": "North",
+    "category": "Home & Kitchen",
+    "rep": "Ishita Rao",
+    "units": 25,
+    "revenue": 49500
+  },
+  {
+    "id": 62,
+    "date": "2026-07-03",
+    "month": "2026-07",
+    "region": "South",
+    "category": "Books",
+    "rep": "Diya Sharma",
+    "units": 32,
+    "revenue": 13856
+  },
+  {
+    "id": 63,
+    "date": "2026-07-06",
+    "month": "2026-07",
+    "region": "East",
+    "category": "Apparel",
+    "rep": "Vivaan Nair",
+    "units": 39,
+    "revenue": 18954
+  },
+  {
+    "id": 64,
+    "date": "2026-07-09",
+    "month": "2026-07",
+    "region": "West",
+    "category": "Sports",
+    "rep": "Ishita Rao",
+    "units": 6,
+    "revenue": 3234
+  },
+  {
+    "id": 65,
+    "date": "2026-07-12",
+    "month": "2026-07",
+    "region": "Central",
+    "category": "Electronics",
+    "rep": "Diya Sharma",
+    "units": 13,
+    "revenue": 7696
+  },
+  {
+    "id": 66,
+    "date": "2026-07-15",
+    "month": "2026-07",
+    "region": "North",
+    "category": "Sports",
+    "rep": "Vivaan Nair",
+    "units": 20,
+    "revenue": 12900
+  },
+  {
+    "id": 67,
+    "date": "2026-07-18",
+    "month": "2026-07",
+    "region": "South",
+    "category": "Electronics",
+    "rep": "Kabir Singh",
+    "units": 27,
+    "revenue": 18846
+  },
+  {
+    "id": 68,
+    "date": "2026-07-21",
+    "month": "2026-07",
+    "region": "East",
+    "category": "Home & Kitchen",
+    "rep": "Aarav Mehta",
+    "units": 34,
+    "revenue": 25534
+  },
+  {
+    "id": 69,
+    "date": "2026-07-24",
+    "month": "2026-07",
+    "region": "West",
+    "category": "Books",
+    "rep": "Ishita Rao",
+    "units": 41,
+    "revenue": 32964
+  },
+  {
+    "id": 70,
+    "date": "2026-07-27",
+    "month": "2026-07",
+    "region": "Central",
+    "category": "Apparel",
+    "rep": "Diya Sharma",
+    "units": 8,
+    "revenue": 6856
+  },
+  {
+    "id": 71,
+    "date": "2026-07-30",
+    "month": "2026-07",
+    "region": "North",
+    "category": "Books",
+    "rep": "Aarav Mehta",
+    "units": 15,
+    "revenue": 13650
+  },
+  {
+    "id": 72,
+    "date": "2026-08-02",
+    "month": "2026-08",
+    "region": "South",
+    "category": "Apparel",
+    "rep": "Ishita Rao",
+    "units": 22,
+    "revenue": 21186
+  },
+  {
+    "id": 73,
+    "date": "2026-08-05",
+    "month": "2026-08",
+    "region": "East",
+    "category": "Sports",
+    "rep": "Diya Sharma",
+    "units": 29,
+    "revenue": 29464
+  },
+  {
+    "id": 74,
+    "date": "2026-08-08",
+    "month": "2026-08",
+    "region": "West",
+    "category": "Electronics",
+    "rep": "Vivaan Nair",
+    "units": 36,
+    "revenue": 38484
+  },
+  {
+    "id": 75,
+    "date": "2026-08-11",
+    "month": "2026-08",
+    "region": "Central",
+    "category": "Home & Kitchen",
+    "rep": "Kabir Singh",
+    "units": 43,
+    "revenue": 48246
+  },
+  {
+    "id": 76,
+    "date": "2026-08-14",
+    "month": "2026-08",
+    "region": "North",
+    "category": "Electronics",
+    "rep": "Aarav Mehta",
+    "units": 10,
+    "revenue": 11750
+  },
+  {
+    "id": 77,
+    "date": "2026-08-17",
+    "month": "2026-08",
+    "region": "South",
+    "category": "Home & Kitchen",
+    "rep": "Ishita Rao",
+    "units": 17,
+    "revenue": 20876
+  },
+  {
+    "id": 78,
+    "date": "2026-08-20",
+    "month": "2026-08",
+    "region": "East",
+    "category": "Books",
+    "rep": "Kabir Singh",
+    "units": 24,
+    "revenue": 30744
+  },
+  {
+    "id": 79,
+    "date": "2026-08-23",
+    "month": "2026-08",
+    "region": "West",
+    "category": "Apparel",
+    "rep": "Aarav Mehta",
+    "units": 31,
+    "revenue": 41354
+  },
+  {
+    "id": 80,
+    "date": "2026-08-26",
+    "month": "2026-08",
+    "region": "Central",
+    "category": "Sports",
+    "rep": "Ishita Rao",
+    "units": 38,
+    "revenue": 52706
+  }
+]

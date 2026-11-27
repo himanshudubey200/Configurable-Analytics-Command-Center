@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reports - Command Center</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <div class="sidebar" id="sidebar"></div>
+    <div class="main">
+      <header>
+        <h1>Reports</h1>
+        <button class="btn light" onclick="window.print()">Print Report</button>
+      </header>
+      <div class="content">
+
+        <p class="muted" id="r-filters"></p>
+        <h3>Executive Summary</h3>
+        <ul id="r-list"></ul>
+        <h3>Revenue by region</h3>
+        <table id="r-table"></table>
+        <h3>Revenue by category</h3>
+        <table id="r-cat-table"></table>
+      </div>
+    </div>
+  </div>
+  <script src="js/layout.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/aggregate.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/widgets.js"></script>
+  <script>
+    const rows = Filters.apply(DataStore.get());
+    document.getElementById('r-filters').textContent = 'Filters: ' + Filters.describe() + ' (' + rows.length + ' rows)';
+    if (!rows.length) {
+      document.getElementById('r-list').innerHTML = '<li>No data matches the current filters.</li>';
+    } else {
+      const top = f => Aggregate.aggregateBy(rows, { groupField: f, metricField: 'revenue', op: 'sum' }).sort((a, b) => b.value - a.value)[0];
+      const rs = n => 'Rs ' + Math.round(n).toLocaleString('en-IN');
+      const items = [
+        'Total revenue is ' + rs(Aggregate.sum(rows, 'revenue')) + ' from ' + Aggregate.sum(rows, 'units').toLocaleString('en-IN') + ' units sold.',
+        'Average revenue per order is ' + rs(Aggregate.average(rows, 'revenue')) + '.',
+        'Best region: ' + top('region').label + ' (' + rs(top('region').value) + ').',
+        'Best category: ' + top('category').label + ' (' + rs(top('category').value) + ').',
+        'Best sales rep: ' + top('rep').label + ' (' + rs(top('rep').value) + ').',
+        'Best month: ' + top('month').label + ' (' + rs(top('month').value) + ').',
+        'Largest single order is ' + rs(Aggregate.max(rows, 'revenue')) + ' and the smallest is ' + rs(Aggregate.min(rows, 'revenue')) + '.'
+      ];
+      document.getElementById('r-list').innerHTML = items.map(t => '<li>' + t + '</li>').join('');
+
+      const total = Aggregate.sum(rows, 'revenue');
+      const byRegion = Aggregate.aggregateBy(rows, { groupField: 'region', metricField: 'revenue', op: 'sum' }).sort((a, b) => b.value - a.value);
+      document.getElementById('r-table').innerHTML = '<tr><th>Region</th><th>Revenue</th><th>Share</th></tr>' +
+        byRegion.map(d => '<tr><td><a href="drilldown.html?field=region&value=' + encodeURIComponent(d.label) + '">' + d.label + '</a></td><td>' + rs(d.value) + '</td><td>' + (d.value / total * 100).toFixed(1) + '%</td></tr>').join('');
+
+      const byCat = Aggregate.aggregateBy(rows, { groupField: 'category', metricField: 'revenue', op: 'sum' }).sort((a, b) => b.value - a.value);
+      document.getElementById('r-cat-table').innerHTML = '<tr><th>Category</th><th>Revenue</th><th>Share</th></tr>' +
+        byCat.map(d => '<tr><td><a href="drilldown.html?field=category&value=' + encodeURIComponent(d.label) + '">' + d.label + '</a></td><td>' + rs(d.value) + '</td><td>' + (d.value / total * 100).toFixed(1) + '%</td></tr>').join('');
+    }
+  </script>
+</body>
+</html>
